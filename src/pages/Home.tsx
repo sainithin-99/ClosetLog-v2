@@ -1,19 +1,15 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  ArrowRight,
   Heart,
-  Shirt,
-  Sparkles,
   Plus,
+  Shirt,
 } from "lucide-react";
 
 import Page from "../components/ui/Page";
 import Card from "../components/ui/Card";
-import Button from "../components/ui/Button";
 
 import DashboardHero from "../components/home/DashboardHero";
-import InsightCard from "../components/home/InsightCard";
 
 import { useWardrobe } from "../features/wardrobe/hooks";
 
@@ -25,23 +21,26 @@ export default function Home() {
     return {
       total: items.length,
       favorites: items.filter((item) => item.favorite).length,
-      brands: new Set(items.map((item) => item.brand)).size,
     };
   }, [items]);
 
   const recentItems = useMemo(() => {
-    return [...items].slice(0, 3);
+    return [...items].slice(0, 5);
   }, [items]);
 
   return (
     <Page>
       <div className="space-y-8">
+
         <DashboardHero />
 
+        {/* Statistics */}
+
         <div className="grid grid-cols-2 gap-4">
+
           <StatCard
             icon={<Shirt size={24} />}
-            title="Items"
+            title="Total Clothes"
             value={stats.total}
           />
 
@@ -51,117 +50,87 @@ export default function Home() {
             value={stats.favorites}
           />
 
-          <StatCard
-            icon={<Sparkles size={24} />}
-            title="Brands"
-            value={stats.brands}
-          />
-
-          <Card className="flex items-center justify-center">
-            <button
-              onClick={() => navigate("/wardrobe/new")}
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-black text-white transition active:scale-95"
-            >
-              <Plus size={24} />
-            </button>
-          </Card>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <InsightCard
-            title="Wardrobe Status"
-            value={
-              stats.total > 0
-                ? "Looking Good"
-                : "Getting Started"
-            }
-          />
+        {/* Quick Actions */}
 
-          <InsightCard
-            title="Unique Brands"
-            value={`${stats.brands}`}
-          />
-        </div>
+        <div>
 
-        <div className="space-y-3">
-          <h2 className="text-xl font-bold">
+          <h2 className="mb-4 text-xl font-bold">
             Quick Actions
           </h2>
 
-          <Card>
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold">
-                  Add Clothing
-                </h3>
+          <div className="grid grid-cols-2 gap-4">
 
-                <p className="text-sm text-neutral-500">
-                  Add a new wardrobe item.
-                </p>
-              </div>
+            <ActionCard
+              title="Add Clothing"
+              subtitle="Capture new item"
+              icon={<Plus size={26} />}
+              onClick={() => navigate("/wardrobe/new")}
+            />
 
-              <Button
-                onClick={() => navigate("/wardrobe/new")}
-              >
-                <ArrowRight size={18} />
-              </Button>
-            </div>
-          </Card>
+            <ActionCard
+              title="Wardrobe"
+              subtitle="Browse collection"
+              icon={<Shirt size={26} />}
+              onClick={() => navigate("/wardrobe")}
+            />
 
-          <Card>
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="font-semibold">
-                  View Wardrobe
-                </h3>
+          </div>
 
-                <p className="text-sm text-neutral-500">
-                  Browse your collection.
-                </p>
-              </div>
-
-              <Button
-                onClick={() => navigate("/wardrobe")}
-              >
-                <ArrowRight size={18} />
-              </Button>
-            </div>
-          </Card>
         </div>
 
+        {/* Recent */}
+
         <div>
+
           <h2 className="mb-4 text-xl font-bold">
-            Recent Items
+            Recently Added
           </h2>
 
           {recentItems.length === 0 ? (
-            <Card>
+
+            <Card className="p-6">
+
               <p className="text-neutral-500">
-                No clothing added yet.
+                Your wardrobe is empty.
               </p>
+
             </Card>
+
           ) : (
+
             <div className="space-y-3">
+
               {recentItems.map((item) => (
+
                 <Card
                   key={item.id}
-                  className="flex items-center gap-4"
+                  className="flex items-center gap-4 p-4"
                 >
+
                   <div className="h-16 w-16 overflow-hidden rounded-2xl bg-neutral-100">
+
                     {item.image ? (
+
                       <img
                         src={item.image}
                         alt={item.name}
                         className="h-full w-full object-cover"
                       />
+
                     ) : (
+
                       <div className="flex h-full items-center justify-center text-3xl">
                         👕
                       </div>
+
                     )}
+
                   </div>
 
                   <div className="flex-1">
+
                     <h3 className="font-semibold">
                       {item.name}
                     </h3>
@@ -169,12 +138,19 @@ export default function Home() {
                     <p className="text-sm text-neutral-500">
                       {item.brand}
                     </p>
+
                   </div>
+
                 </Card>
+
               ))}
+
             </div>
+
           )}
+
         </div>
+
       </div>
     </Page>
   );
@@ -193,7 +169,9 @@ function StatCard({
 }: StatCardProps) {
   return (
     <Card className="p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+
       <div className="flex items-start justify-between">
+
         <div className="rounded-2xl bg-neutral-100 p-3">
           {icon}
         </div>
@@ -201,11 +179,56 @@ function StatCard({
         <span className="text-3xl font-bold">
           {value}
         </span>
+
       </div>
 
       <p className="mt-5 text-sm font-medium text-neutral-500">
         {title}
       </p>
+
+    </Card>
+  );
+}
+
+interface ActionCardProps {
+  title: string;
+  subtitle: string;
+  icon: React.ReactNode;
+  onClick: () => void;
+}
+
+function ActionCard({
+  title,
+  subtitle,
+  icon,
+  onClick,
+}: ActionCardProps) {
+  return (
+    <Card
+      onClick={onClick}
+      className="cursor-pointer p-5 transition-all duration-300 active:scale-95"
+    >
+
+      <div className="flex flex-col gap-6">
+
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+          {icon}
+        </div>
+
+        <div>
+
+          <h3 className="text-lg font-semibold">
+            {title}
+          </h3>
+
+          <p className="mt-1 text-sm text-neutral-500">
+            {subtitle}
+          </p>
+
+        </div>
+
+      </div>
+
     </Card>
   );
 }

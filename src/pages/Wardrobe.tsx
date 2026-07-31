@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { Shirt } from "lucide-react";
 
 import Page from "../components/ui/Page";
-import SectionTitle from "../components/ui/SectionTitle";
 import EmptyState from "../components/ui/EmptyState";
 import FloatingActionButton from "../components/ui/FloatingActionButton";
 import SearchBar from "../components/ui/SearchBar";
@@ -56,10 +55,6 @@ export default function Wardrobe() {
           ["Shoes", "Sneakers"].includes(item.category)
         );
         break;
-
-      case "All":
-      default:
-        break;
     }
 
     const query = search.trim().toLowerCase();
@@ -84,24 +79,24 @@ export default function Wardrobe() {
   return (
     <>
       <Page>
-        <SectionTitle
-          title="Wardrobe"
-          subtitle={`${filteredItems.length} item${
-            filteredItems.length !== 1 ? "s" : ""
-          }`}
-        />
 
-        <div className="mt-6 space-y-4">
+        <div className="sticky top-20 z-20 -mx-5 bg-[#F6F7FB]/95 px-5 pb-4 backdrop-blur-xl">
+
+
+
           <SearchBar
             value={search}
             onChange={setSearch}
             placeholder="Search clothes..."
           />
 
-          <FilterChips
-            value={filter}
-            onChange={setFilter}
-          />
+          <div className="mt-4">
+            <FilterChips
+              value={filter}
+              onChange={setFilter}
+            />
+          </div>
+
         </div>
 
         {filteredItems.length === 0 ? (
@@ -115,11 +110,11 @@ export default function Wardrobe() {
             description={
               search || filter !== "All"
                 ? "Try another search or filter."
-                : "Tap the + button to add your first clothing item."
+                : "Tap + to add your first clothing item."
             }
           />
         ) : (
-          <div className="mt-6 space-y-4">
+          <div className="mt-8 space-y-6">
             {filteredItems.map((item) => (
               <ClothingCard
                 key={item.id}
@@ -128,6 +123,7 @@ export default function Wardrobe() {
             ))}
           </div>
         )}
+
       </Page>
 
       <FloatingActionButton />

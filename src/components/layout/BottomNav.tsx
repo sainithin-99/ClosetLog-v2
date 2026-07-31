@@ -32,29 +32,68 @@ const tabs = [
 
 export default function BottomNavigation() {
   return (
-    <div className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-5">
-      <div className="flex w-full max-w-sm items-center justify-around rounded-full border border-white/40 bg-white/80 p-2 shadow-2xl backdrop-blur-2xl">
+    <nav
+      className="
+        fixed
+        bottom-4
+        left-1/2
+        z-50
+        w-[calc(100%-24px)]
+        max-w-md
+        -translate-x-1/2
+      "
+      style={{
+        paddingBottom: "env(safe-area-inset-bottom)",
+      }}
+    >
+      <div
+        className="
+          flex
+          items-center
+          justify-around
+          rounded-[30px]
+          border
+          border-white/60
+          bg-white/80
+          px-2
+          py-2
+          shadow-[0_12px_40px_rgba(0,0,0,0.12)]
+          backdrop-blur-3xl
+        "
+      >
         {tabs.map((tab) => {
           const Icon = tab.icon;
 
           return (
-            <NavLink
-              key={tab.to}
-              to={tab.to}
-              className={({ isActive }) =>
-                clsx(
-                  "flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300",
-                  isActive
-                    ? "bg-black text-white shadow-lg scale-105"
-                    : "text-neutral-500 hover:bg-neutral-100"
-                )
-              }
-            >
-              <Icon size={22} />
+            <NavLink key={tab.to} to={tab.to}>
+              {({ isActive }) => (
+                <div
+                  className={clsx(
+                    "flex w-16 flex-col items-center rounded-2xl py-2 transition-all duration-300",
+                    isActive
+                      ? "bg-black text-white"
+                      : "text-neutral-500"
+                  )}
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={2.3}
+                  />
+
+                  <span
+                    className={clsx(
+                      "mt-1 text-[11px] font-medium",
+                      isActive && "text-white"
+                    )}
+                  >
+                    {tab.label}
+                  </span>
+                </div>
+              )}
             </NavLink>
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

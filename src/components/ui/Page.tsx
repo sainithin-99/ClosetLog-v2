@@ -13,7 +13,7 @@ export default function Page({
   return (
     <main
       className={clsx(
-        "mx-auto min-h-screen max-w-md px-5 pt-8 pb-36",
+        "mx-auto min-h-screen max-w-md px-5 pt-0 pb-36",
         className
       )}
     >

@@ -1,47 +1,89 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f5f7;
-  --surface: #ffffff;
-  --surface-secondary: #f2f2f7;
+  /* Brand */
 
-  --text: #111111;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --accent: #7c3aed;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  /* Backgrounds */
+
+  --background: #f6f7fb;
+  --surface: #ffffff;
+  --surface-secondary: #f8fafc;
+
+  /* Text */
+
+  --text: #111827;
   --text-secondary: #6b7280;
+
+  /* Borders */
 
   --border: #e5e7eb;
 
-  --primary: #111111;
-  --primary-light: #2d2d2d;
+  /* Radius */
 
-  --danger: #ef4444;
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
 
-  --shadow:
-    0 8px 30px rgba(0, 0, 0, 0.08);
+  /* Shadows */
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+
+  --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.08);
+
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.12);
 
   font-family:
     Inter,
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
+    "Segoe UI",
     sans-serif;
 
   color: var(--text);
   background: var(--background);
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-* {
-  margin: 0;
-  padding: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at top,
+      #ffffff,
+      #f6f7fb 55%
+    )
+    fixed;
   color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
@@ -51,8 +93,32 @@ button {
 img {
   display: block;
   max-width: 100%;
+  user-select: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--primary);
+  color: white;
 }
 
 ::-webkit-scrollbar {
-  display: none;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 999px;
+}
+
+#root {
+  min-height: 100vh;
 }
