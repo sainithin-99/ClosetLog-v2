@@ -1,31 +1,28 @@
 import Button from "../components/ui/Button";
-import Card from "../components/ui/Card";
 import Page from "../components/ui/Page";
-import SectionTitle from "../components/ui/SectionTitle";
+import { addClothing } from "../features/wardrobe/repository";
 
 export default function Home() {
+  async function seed() {
+    await addClothing({
+      name: "Black T-Shirt",
+      brand: "Nike",
+      category: "T-Shirt",
+      color: "Black",
+      size: "M",
+      favorite: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    alert("Item Added");
+  }
+
   return (
     <Page>
-      <SectionTitle
-        title="Welcome 👋"
-        subtitle="Your digital wardrobe."
-      />
-
-      <Card>
-        <h3 className="text-lg font-semibold">
-          ClosetLog V2
-        </h3>
-
-        <p className="mt-2 text-neutral-500">
-          Organize your clothes, create outfits,
-          track laundry, and build your perfect
-          wardrobe.
-        </p>
-
-        <Button className="mt-6">
-          Add Your First Item
-        </Button>
-      </Card>
+      <Button onClick={seed}>
+        Seed Database
+      </Button>
     </Page>
   );
 }
