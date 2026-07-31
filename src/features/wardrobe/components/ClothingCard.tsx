@@ -2,7 +2,11 @@ import { Heart, Trash2 } from "lucide-react";
 
 import Card from "../../../components/ui/Card";
 
-import { deleteClothing } from "../repository";
+import {
+  deleteClothing,
+  toggleFavorite,
+} from "../repository";
+
 import type { ClothingItem } from "../types";
 
 interface Props {
@@ -22,11 +26,27 @@ export default function ClothingCard({ item }: Props) {
     await deleteClothing(item.id);
   }
 
+  async function handleFavorite() {
+    if (!item.id) return;
+
+    await toggleFavorite(item.id, !item.favorite);
+  }
+
   return (
     <Card className="overflow-hidden p-0">
       <div className="flex">
-        <div className="flex h-32 w-28 items-center justify-center bg-neutral-100">
-          <span className="text-5xl">👕</span>
+        <div className="h-32 w-28 overflow-hidden bg-neutral-100">
+          {item.image ? (
+            <img
+              src={item.image}
+              alt={item.name}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+              <span className="text-5xl">👕</span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-1 flex-col justify-between p-4">
@@ -37,7 +57,10 @@ export default function ClothingCard({ item }: Props) {
               </h3>
 
               <div className="flex items-center gap-3">
-                <button>
+                <button
+                  onClick={handleFavorite}
+                  className="transition hover:scale-110"
+                >
                   <Heart
                     size={18}
                     className={
@@ -48,10 +71,13 @@ export default function ClothingCard({ item }: Props) {
                   />
                 </button>
 
-                <button onClick={handleDelete}>
+                <button
+                  onClick={handleDelete}
+                  className="transition hover:scale-110"
+                >
                   <Trash2
                     size={18}
-                    className="text-red-500 transition hover:scale-110"
+                    className="text-red-500"
                   />
                 </button>
               </div>

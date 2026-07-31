@@ -19,3 +19,12 @@ export async function updateClothing(
 ) {
   return db.wardrobe.update(id, item);
 }
+export async function toggleFavorite(
+  id: number,
+  favorite: boolean
+) {
+  return db.wardrobe.update(id, {
+    favorite,
+    updatedAt: new Date(),
+  });
+}
