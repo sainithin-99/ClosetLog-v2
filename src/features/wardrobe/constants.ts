@@ -1,4 +1,4 @@
-import { ClothingCategory } from "./types";
+import type { ClothingCategory } from "./types";
 
 export const CATEGORIES: ClothingCategory[] = [
   "T-Shirt",
@@ -28,7 +28,7 @@ export const COLORS = [
   "Beige",
   "Pink",
   "Purple",
-];
+] as const;
 
 export const SIZES = [
   "XS",
@@ -37,4 +37,4 @@ export const SIZES = [
   "L",
   "XL",
   "XXL",
-];
+] as const;

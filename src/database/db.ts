@@ -11,6 +11,11 @@ export class ClosetDatabase extends Dexie {
       wardrobe:
         "++id,name,brand,category,color,favorite,createdAt",
     });
+
+    this.version(2).stores({
+      wardrobe:
+        "++id,name,brand,category,color,favorite,createdAt",
+    });
   }
 }
 

@@ -29,6 +29,8 @@ export interface ClothingItem {
 
   image?: string;
 
+  notes?: string;
+
   favorite: boolean;
 
   createdAt: Date;

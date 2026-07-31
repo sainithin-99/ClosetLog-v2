@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 
 import AppShell from "../components/layout/AppShell";
-
+import AddClothing from "../pages/AddClothing";
 import Home from "../pages/Home";
 import Wardrobe from "../pages/Wardrobe";
 import Outfits from "../pages/Outfits";
@@ -20,6 +20,8 @@ export const router = createBrowserRouter([
       { path: "laundry", element: <Laundry /> },
       { path: "statistics", element: <Statistics /> },
       { path: "settings", element: <Settings /> },
+      {path: "wardrobe/new",element: <AddClothing />,
+},
     ],
   },
 ]);
