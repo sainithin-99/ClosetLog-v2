@@ -1,14 +1,13 @@
 import {
-  ChartColumn,
   House,
-  Settings,
   Shirt,
-  ShirtIcon,
   Sparkles,
+  Settings,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
+import clsx from "clsx";
 
-const items = [
+const tabs = [
   {
     to: "/",
     icon: House,
@@ -25,48 +24,37 @@ const items = [
     label: "Outfits",
   },
   {
-    to: "/laundry",
-    icon: ShirtIcon,
-    label: "Laundry",
-  },
-  {
-    to: "/statistics",
-    icon: ChartColumn,
-    label: "Stats",
-  },
-  {
     to: "/settings",
     icon: Settings,
     label: "Settings",
   },
 ];
 
-export default function BottomNav() {
+export default function BottomNavigation() {
   return (
-    <div className="fixed bottom-5 left-1/2 z-50 w-full max-w-md -translate-x-1/2 px-4">
-      <nav className="rounded-3xl border border-neutral-200 bg-white/90 shadow-xl backdrop-blur-xl">
-        <div className="grid grid-cols-6">
-          {items.map(({ to, icon: Icon, label }) => (
+    <div className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-5">
+      <div className="flex w-full max-w-sm items-center justify-around rounded-full border border-white/40 bg-white/80 p-2 shadow-2xl backdrop-blur-2xl">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+
+          return (
             <NavLink
-              key={to}
-              to={to}
+              key={tab.to}
+              to={tab.to}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-1 rounded-3xl py-3 transition-all ${
+                clsx(
+                  "flex h-14 w-14 items-center justify-center rounded-full transition-all duration-300",
                   isActive
-                    ? "text-black"
-                    : "text-neutral-400 hover:text-neutral-700"
-                }`
+                    ? "bg-black text-white shadow-lg scale-105"
+                    : "text-neutral-500 hover:bg-neutral-100"
+                )
               }
             >
-              <Icon size={20} />
-
-              <span className="text-[11px] font-medium">
-                {label}
-              </span>
+              <Icon size={22} />
             </NavLink>
-          ))}
-        </div>
-      </nav>
+          );
+        })}
+      </div>
     </div>
   );
 }

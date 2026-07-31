@@ -17,7 +17,10 @@ export async function updateClothing(
   id: number,
   item: Partial<ClothingItem>
 ) {
-  return db.wardrobe.update(id, item);
+  return db.wardrobe.update(id, {
+    ...item,
+    updatedAt: new Date(),
+  });
 }
 export async function toggleFavorite(
   id: number,
@@ -27,4 +30,7 @@ export async function toggleFavorite(
     favorite,
     updatedAt: new Date(),
   });
+}
+export async function getClothingById(id: number) {
+  return db.wardrobe.get(id);
 }

@@ -1,13 +1,23 @@
-import { ReactNode } from "react";
+import clsx from "clsx";
+import type { ReactNode } from "react";
 
 interface Props {
   children: ReactNode;
+  className?: string;
 }
 
-export default function Page({ children }: Props) {
+export default function Page({
+  children,
+  className,
+}: Props) {
   return (
-    <div className="space-y-6 pb-24">
+    <main
+      className={clsx(
+        "mx-auto min-h-screen max-w-md px-5 pt-8 pb-36",
+        className
+      )}
+    >
       {children}
-    </div>
+    </main>
   );
 }

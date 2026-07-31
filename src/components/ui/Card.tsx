@@ -1,21 +1,21 @@
 import clsx from "clsx";
-import { ReactNode } from "react";
+import type { HTMLAttributes } from "react";
 
-interface Props {
-  children: ReactNode;
-  className?: string;
-}
+interface Props
+  extends HTMLAttributes<HTMLDivElement> {}
 
 export default function Card({
-  children,
   className,
+  children,
+  ...props
 }: Props) {
   return (
     <div
       className={clsx(
-        "rounded-3xl border border-neutral-200 bg-white p-5 shadow-sm transition-all",
+        "rounded-[28px] border border-neutral-200 bg-white shadow-sm transition-all duration-300",
         className
       )}
+      {...props}
     >
       {children}
     </div>
