@@ -26,34 +26,42 @@ export default function Wardrobe() {
         data = data.filter((item) => item.favorite);
         break;
 
-      case "Tops":
-        data = data.filter((item) =>
-          [
-            "T-Shirt",
-            "Shirt",
-            "Polo",
-            "Hoodie",
-            "Sweater",
-            "Jacket",
-          ].includes(item.category)
+      case "T-Shirts":
+        data = data.filter(
+          (item) => item.category === "T-Shirt"
         );
         break;
 
-      case "Bottoms":
+      case "Shirts":
         data = data.filter((item) =>
-          [
-            "Jeans",
-            "Pants",
-            "Shorts",
-            "Joggers",
-          ].includes(item.category)
+          ["Shirt", "Polo"].includes(item.category)
+        );
+        break;
+
+      case "Pants":
+        data = data.filter((item) =>
+          ["Jeans", "Pants", "Shorts"].includes(
+            item.category
+          )
+        );
+        break;
+
+      case "Tracks":
+        data = data.filter((item) =>
+          ["Joggers"].includes(item.category)
         );
         break;
 
       case "Shoes":
         data = data.filter((item) =>
-          ["Shoes", "Sneakers"].includes(item.category)
+          ["Shoes", "Sneakers"].includes(
+            item.category
+          )
         );
+        break;
+
+      case "All":
+      default:
         break;
     }
 
@@ -79,10 +87,7 @@ export default function Wardrobe() {
   return (
     <>
       <Page>
-
-        <div className="sticky top-20 z-20 -mx-5 bg-[#F6F7FB]/95 px-5 pb-4 backdrop-blur-xl">
-
-
+        <div className="sticky top-20 z-20 -mx-5 bg-[#F6F7FB]/95 px-5 pb-4 backdrop-blur-xl dark:bg-neutral-900/95">
 
           <SearchBar
             value={search}
