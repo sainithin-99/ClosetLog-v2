@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { SelectHTMLAttributes } from "react";
+import type { SelectHTMLAttributes } from "react";
 
 export default function Select({
   className,

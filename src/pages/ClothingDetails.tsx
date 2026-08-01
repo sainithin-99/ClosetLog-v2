@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { ArrowLeft, Heart, Trash2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import Page from "../components/ui/Page";
 import Button from "../components/ui/Button";

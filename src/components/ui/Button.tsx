@@ -1,6 +1,5 @@
 import clsx from "clsx";
 import type { ButtonHTMLAttributes } from "react";
-import { motion } from "framer-motion";
 
 interface Props
   extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -10,34 +9,25 @@ interface Props
 export default function Button({
   variant = "primary",
   className,
-  children,
   ...props
 }: Props) {
   return (
-    <motion.button
-      whileTap={{
-        scale: 0.96,
-      }}
-      whileHover={{
-        scale: 1.02,
-      }}
+    <button
       className={clsx(
-        "rounded-2xl px-5 py-3 font-semibold transition-all",
+        "rounded-2xl px-5 py-3 font-semibold transition-all duration-200 active:scale-95",
 
         variant === "primary" &&
-          "bg-black text-white",
+          "bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200",
 
         variant === "secondary" &&
-          "bg-neutral-200 text-black",
+          "bg-neutral-200 text-black hover:bg-neutral-300 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700",
 
         variant === "danger" &&
-          "bg-red-500 text-white",
+          "bg-red-500 text-white hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-700",
 
         className
       )}
       {...props}
-    >
-      {children}
-    </motion.button>
+    />
   );
 }

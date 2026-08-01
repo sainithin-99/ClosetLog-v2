@@ -7,19 +7,37 @@ import SectionTitle from "../components/ui/SectionTitle";
 import ClothingForm from "../features/wardrobe/components/ClothingForm";
 
 import { addClothing } from "../features/wardrobe/repository";
-import { CATEGORIES, COLORS, SIZES } from "../features/wardrobe/constants";
+import {
+  CATEGORIES,
+  COLORS,
+  SIZES,
+} from "../features/wardrobe/constants";
+
+import type {
+  ClothingCategory,
+} from "../features/wardrobe/types";
+
+interface ClothingFormData {
+  name: string;
+  brand: string;
+  category: ClothingCategory;
+  color: string;
+  size: string;
+  image: string;
+}
 
 export default function AddClothing() {
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    name: "",
-    brand: "",
-    category: CATEGORIES[0],
-    color: COLORS[0],
-    size: SIZES[2],
-    image: "",
-  });
+  const [form, setForm] =
+    useState<ClothingFormData>({
+      name: "",
+      brand: "",
+      category: CATEGORIES[0],
+      color: COLORS[0],
+      size: SIZES[2],
+      image: "",
+    });
 
   async function save() {
     if (!form.name.trim()) return;

@@ -58,6 +58,7 @@ export default function Outfits() {
               return (
                 <Card
                   key={outfit.id}
+                  onClick={() => navigate(`/outfits/${outfit.id}`)}
                   className="cursor-pointer overflow-hidden p-0 transition hover:shadow-xl"
                 >
                   {/* Preview */}

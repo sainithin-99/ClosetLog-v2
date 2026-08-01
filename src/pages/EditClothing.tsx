@@ -17,18 +17,32 @@ import {
   SIZES,
 } from "../features/wardrobe/constants";
 
+import type {
+  ClothingCategory,
+} from "../features/wardrobe/types";
+
+interface ClothingFormData {
+  name: string;
+  brand: string;
+  category: ClothingCategory;
+  color: string;
+  size: string;
+  image: string;
+}
+
 export default function EditClothing() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    name: "",
-    brand: "",
-    category: CATEGORIES[0],
-    color: COLORS[0],
-    size: SIZES[2],
-    image: "",
-  });
+  const [form, setForm] =
+    useState<ClothingFormData>({
+      name: "",
+      brand: "",
+      category: CATEGORIES[0],
+      color: COLORS[0],
+      size: SIZES[2],
+      image: "",
+    });
 
   useEffect(() => {
     load();
